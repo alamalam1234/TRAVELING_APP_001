@@ -1,0 +1,6 @@
+{
+  "name": "Monolith Trips",
+  "description": "Strict monochrome dark-mode group travel and real-time social coordination Android app with claymorphic spatial UI, Gemini AI itinerary & media studio, live GPS map, expense splitting, synchronized audio player, moderation, and post-trip ratings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
