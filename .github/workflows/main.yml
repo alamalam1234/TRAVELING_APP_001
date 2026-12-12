@@ -22,13 +22,19 @@ jobs:
           java-version: "21"
           distribution: temurin
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK Licenses and Install Platform
+      - name: Set up Android SDK Packages
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          yes | sdkmanager "platforms;android-36.1" "build-tools;36.0.0"
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path="$(command -v sdkmanager || true)"
+          if [ -z "$sdkmanager_path" ]; then
+            sdkmanager_path="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          fi
+          if [ -z "$sdkmanager_path" ]; then
+            echo "sdkmanager was not found under $sdk_root" >&2
+            exit 1
+          fi
+          yes | "$sdkmanager_path" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager_path" "platform-tools" "platforms;android-36.1" "build-tools;36.0.0"
 
       - name: Restore Debug Keystore
         run: |
