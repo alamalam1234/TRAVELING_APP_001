@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Monolith Trips</string>
+    <string name="default_web_client_id">384901973754-fjql6baspri1fh7tig96fvsrotj3sd7f.apps.googleusercontent.com</string>
 </resources>
