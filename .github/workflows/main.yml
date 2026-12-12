@@ -1,6 +1,7 @@
 name: Android Build
 on: [push]
-jobs: build:
+jobs: 
+build:
 runs-on: ubuntu-latest
 steps: - name: Checkout Code
 uses: actions/checkout@v3
